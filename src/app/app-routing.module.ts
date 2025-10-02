@@ -12,13 +12,23 @@ const routes: Routes = [
     pathMatch: 'full'
   },
    {
-    path: 'item-detail', 
-    loadChildren: () => import('./item-detail/item-detail.module').then(m => m.ItemDetailPageModule) 
+    path: 'pet-detail',
+    loadChildren: () => import('./pet-detail/pet-detail.module').then(m => m.PetDetailPageModule)
   },
   {
-    path: 'item-detail/:id', 
-    loadChildren: () => import('./item-detail/item-detail.module').then(m => m.ItemDetailPageModule)
+    path: 'pet-detail/:id',
+    loadChildren: () => import('./pet-detail/pet-detail.module').then(m => m.PetDetailPageModule)
+  },
+  {
+    path: 'cuidador-detail',
+    loadChildren: () => import('./cuidador-detail/cuidador-detail.module').then( m => m.CuidadorDetailPageModule)
+  },
+  {
+    path: 'cuidador-detail/:id',
+    loadChildren: () => import('./cuidador-detail/cuidador-detail.module').then( m => m.CuidadorDetailPageModule)
   }
+
+
 
 
 

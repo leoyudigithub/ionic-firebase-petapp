@@ -1,23 +1,27 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { DataService, Item } from 'src/app/data.service';
+import { DataService, Pet } from './../data.service';
 import { LoadingController, ToastController } from '@ionic/angular';
 
 @Component({
-  selector: 'app-item-detail',
-  templateUrl: './item-detail.page.html',
-  styleUrls: ['./item-detail.page.scss'],
+  selector: 'app-pet-detail',
+  templateUrl: './pet-detail.page.html',
+  styleUrls: ['./pet-detail.page.scss'],
   standalone: false,
 })
-export class ItemDetailPage implements OnInit {
+export class PetDetailPage implements OnInit {
 
-  item: Item = {
-    name: '',
-    description: ''
+  pet: Pet = {
+    nome: '',
+    especie: '',
+    raca: '',
+    idade: 0,
+    observacoes: ''
+
   };
 
-  itemId: string | null = null;
-  isNewItem = true;
+  petId: string | null = null;
+  isNewPet = true;
 
   constructor(
     private route: ActivatedRoute,
@@ -28,25 +32,25 @@ export class ItemDetailPage implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.itemId = this.route.snapshot.paramMap.get('id');
-    if (this.itemId) {
-      this.isNewItem = false;
-      this.loadItem();
+    this.petId = this.route.snapshot.paramMap.get('id');
+    if (this.petId) {
+      this.isNewPet = false;
+      this.loadPet();
     }
   }
 
-async loadItem() {
+async loadPet() {
   const loading = await this.loadingController.create({
     message: 'Carregando item...'
   });
 
   await loading.present();
 
-  this.dataService.getItem(this.itemId!).subscribe(res => {
+  this.dataService.getPet(this.petId!).subscribe(res => {
     loading.dismiss();
 
     if (res) {
-      this.item = res;
+      this.pet = res;
     } else {
       this.presentToast('Item não encontrado!', 'danger');
       this.router.navigateByUrl('/home');
@@ -58,15 +62,15 @@ async loadItem() {
   });
 }
 
-async saveItem() {
+async savePet() {
   const loading = await this.loadingController.create({
     message: 'Salvando item...'
   });
 
   await loading.present();
 
-  if (this.isNewItem) {
-    this.dataService.addItem(this.item).then(() => {
+  if (this.isNewPet) {
+    this.dataService.addPet(this.pet).then(() => {
       loading.dismiss();
       this.presentToast('Item adicionado com sucesso!', 'success');
       this.router.navigateByUrl('/home');
@@ -75,7 +79,7 @@ async saveItem() {
       this.presentToast('Erro ao adicionar item.', 'danger');
     });
   } else {
-    this.dataService.updateItem(this.item).then(() => {
+    this.dataService.updatePet(this.pet).then(() => {
       loading.dismiss();
       this.presentToast('Item atualizado com sucesso!', 'success');
       this.router.navigateByUrl('/home');

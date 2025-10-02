@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 
-import { DataService, Item } from '../data.service'
+import { DataService, Pet, Cuidador } from '../data.service'
 import { Router } from '@angular/router';
 import { AlertController } from '@ionic/angular';
 
@@ -12,7 +12,8 @@ import { AlertController } from '@ionic/angular';
 })
 export class HomePage {
 
-  items: Item[] = [];
+  pets: Pet[] = [];
+  cuidadores: Cuidador[] = [];
 
   constructor(
     private dataService: DataService,
@@ -21,22 +22,26 @@ export class HomePage {
   ) {}
 
   ngOnInit() {
-    this.dataService.getItems().subscribe(res => {
-      this.items = res;
+    this.dataService.getPets().subscribe(res => {
+      this.pets = res;
+    });
+
+    this.dataService.getCuidadores().subscribe(res => {
+      this.cuidadores = res;
     });
   }
 
- 
+//funcoes pets
 
-addItem() {
-  this.router.navigateByUrl('/item-detail');
+addPet() {
+  this.router.navigateByUrl('/pet-detail');
 }
 
-editItem(item: Item) {
-  this.router.navigateByUrl(`/item-detail/${item.id}`);
+editPet(pet: Pet) {
+  this.router.navigateByUrl(`/pet-detail/${pet.id}`);
 }
 
-async deleteItem(id: string) {
+async deletePet(id: string) {
   const alert = await this.alertController.create({
     header: 'Confirmar exclusão',
     message: 'Tem certeza que deseja excluir este item?',
@@ -49,7 +54,41 @@ async deleteItem(id: string) {
       {
         text: 'Excluir',
         handler: () => {
-          this.dataService.deleteItem(id);
+          this.dataService.deletePet(id);
+        },
+      },
+    ],
+  });
+
+  await alert.present();
+}
+
+//funcoes cuidadores
+
+  addCuidador() {
+  this.router.navigateByUrl('/cuidador-detail');
+}
+
+editCuidador(cuidador: Cuidador) {
+  this.router.navigateByUrl(`/cuidador-detail/${cuidador.id}`);
+}
+
+
+
+async deleteCuidador(id: string) {
+  const alert = await this.alertController.create({
+    header: 'Confirmar exclusão',
+    message: 'Tem certeza que deseja excluir este item?',
+    buttons: [
+      {
+        text: 'Cancelar',
+        role: 'cancel',
+        cssClass: 'secondary',
+      },
+      {
+        text: 'Excluir',
+        handler: () => {
+          this.dataService.deleteCuidaor(id);
         },
       },
     ],

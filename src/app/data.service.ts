@@ -1,25 +1,37 @@
 import { Injectable } from '@angular/core';
 
-// Importações do SDK Modular do Firestore
+
 import {
-  Firestore, // O serviço principal do Firestore
-  collection, // Para obter uma referência a uma coleção
-  doc, // Para obter uma referência a um documento
-  collectionData, // Para obter dados de uma coleção como Observable
-  docData, // Para obter dados de um documento como Observable
-  addDoc, // Para adicionar um novo documento
-  updateDoc, // Para atualizar um documento
-  deleteDoc, // Para deletar um documento
-  query, // Para construir consultas (ex: ordenar)
-  orderBy // Para ordenar resultados
+  Firestore,
+  collection,
+  doc,
+  collectionData,
+  docData,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  query,
+  orderBy
 } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
 
-// Interface para o nosso item
-export interface Item {
+
+export interface Pet {
   id?: string;
-  name: string;
-  description: string;
+  nome: string;
+  especie: string;
+  raca: string;
+  idade: number;
+  observacoes: string;
+  createdAt?: number;
+}
+
+export interface Cuidador {
+  id?: string;
+  nome: string;
+  telefone: string;
+  experiencia: number;
+  especialidades: string;
   createdAt?: number;
 }
 
@@ -30,29 +42,63 @@ export interface Item {
 export class DataService {
   constructor(private firestore: Firestore){ }
 
-  getItems(): Observable<Item[]> {
-    const itemsCollectionRef = collection(this.firestore, 'items');
-    const q = query(itemsCollectionRef, orderBy('createdAt', 'desc'));
-    return collectionData(q, { idField: 'id' }) as Observable<Item[]>;
+//funçoes pets
+
+  getPets(): Observable<Pet[]> {
+    const petsCollectionRef = collection(this.firestore, 'pets');
+    const q = query(petsCollectionRef, orderBy('createdAt', 'desc'));
+    return collectionData(q, { idField: 'id' }) as Observable<Pet[]>;
   }
 
-  getItem(id: string): Observable<Item | undefined> {
-    const itemDocRef = doc(this.firestore, `items/${id}`);
-    return docData(itemDocRef, { idField: 'id' }) as Observable<Item | undefined>;
+  getPet(id: string): Observable<Pet | undefined> {
+    const petDocRef = doc(this.firestore, `pets/${id}`);
+    return docData(petDocRef, { idField: 'id' }) as Observable<Pet | undefined>;
   }
 
-  addItem(item: Item) {
-    const itemsCollectionRef = collection(this.firestore, 'items');
-    return addDoc(itemsCollectionRef, { ...item, createdAt: Date.now() });
+  addPet(pet: Pet) {
+    const petsCollectionRef = collection(this.firestore, 'pets');
+    return addDoc(petsCollectionRef, { ...pet, createdAt: Date.now() });
   }
 
-  updateItem(item: Item) {
-    const itemDocRef = doc(this.firestore, `items/${item.id}`);
-    return updateDoc(itemDocRef, { name: item.name, description: item.description });
+  updatePet(pet: Pet) {
+    const petDocRef = doc(this.firestore, `pets/${pet.id}`);
+    return updateDoc(petDocRef, { nome: pet.nome, especie: pet.especie, raca: pet.raca, idade: pet.idade, observacoes: pet.observacoes });
   }
 
-  deleteItem(id: string) {
-    const itemDocRef = doc(this.firestore, `items/${id}`);
-    return deleteDoc(itemDocRef);
+  deletePet(id: string) {
+    const petDocRef = doc(this.firestore, `pets/${id}`);
+    return deleteDoc(petDocRef);
   }
+
+
+
+//funçoes cuidadores
+  getCuidadores(): Observable<Cuidador[]> {
+    const cuidadoresCollectionRef = collection(this.firestore, 'cuidadores');
+    const q = query(cuidadoresCollectionRef, orderBy('createdAt', 'desc'));
+    return collectionData(q, { idField: 'id' }) as Observable<Cuidador[]>;
+  }
+
+  getCuidador(id: string): Observable<Cuidador | undefined> {
+    const cuidadorDocRef = doc(this.firestore, `cuidadores/${id}`);
+    return docData(cuidadorDocRef, { idField: 'id' }) as Observable<Cuidador | undefined>;
+  }
+
+  addCuidador(cuidador: Cuidador) {
+    const cuidadoresCollectionRef = collection(this.firestore, 'cuidadores');
+    return addDoc(cuidadoresCollectionRef, { ...cuidador, createdAt: Date.now() });
+  }
+
+  updateCuidador(cuidador: Cuidador) {
+    const cuidadorDocRef = doc(this.firestore, `cuidadores/${cuidador.id}`);
+    return updateDoc(cuidadorDocRef, { nome: cuidador.nome, telefone: cuidador.telefone, experiencia: cuidador.experiencia, especialidades: cuidador.especialidades });
+  }
+
+  deleteCuidaor(id: string) {
+    const petDocRef = doc(this.firestore, `cuidadores/${id}`);
+    return deleteDoc(petDocRef);
+  }
+
 }
+
+
