@@ -27,11 +27,11 @@
     <ion-item-sliding *ngFor="let pet of pets">
       <ion-item lines="full" button (click)="editPet(pet)">
         <ion-label>
-          <h2>{{ pet.nome }}</h2>
-          <p>{{pet.especie}}<p>
-          <p>{{pet.raca}}<p>
-          <p>{{pet.idade}}<p>
-          <p>{{ pet.observacoes }}</p>
+          <h2>Nome: <strong>{{ pet.nome }}</strong></h2>
+          <p>Especie: <strong>{{pet.especie}}</strong><p>
+          <p>Raça: <strong>{{pet.raca}}</strong><p>
+          <p>Idade: <strong>{{pet.idade}}</strong><p>
+          <p>Observações adicionais: <br> <strong>{{ pet.observacoes }}</strong></p>
         </ion-label>
       </ion-item>
 
@@ -60,10 +60,10 @@
     <ion-item-sliding *ngFor="let cuidador of cuidadores">
       <ion-item lines="full" button (click)="editCuidador(cuidador)">
         <ion-label>
-          <h2>{{ cuidador.nome }}</h2>
-          <p>{{ cuidador.telefone }}</p>
-          <p>{{ cuidador.experiencia }}</p>
-          <p>{{ cuidador.especialidades }}</p>
+          <h2>Nome: <strong>{{ cuidador.nome }}</strong></h2>
+          <p>Telefone: <strong>{{ cuidador.telefone }}</strong></p>
+          <p>Experiência: <strong>{{ cuidador.experiencia }}</strong></p>
+          <p>Especialidades: <strong>{{ cuidador.especialidades }}</strong></p>
         </ion-label>
       </ion-item>
 
